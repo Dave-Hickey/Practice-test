@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATSEP Question Bank Quiz</title>
+<meta name="claude:search" content="A multiple-choice practice quiz built from the ATSEP question banks: ATC, ATM, Communications, Data Processing, Meteorology, Navigation, System Monitoring and Control, and Surveillance. Pick a section, mix sections or take a timed final exam with instant feedback and score history. Clean light and dark design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F0;
+    --panel: #FFFFFF;
+    --panel-2: #F5F7F6;
+    --border: #D6DDDA;
+    --text: #14201C;
+    --muted: #5B6B65;
+    --accent: #B4750F;
+    --accent-soft: #F3E2C4;
+    --good: #2F7A52;
+    --good-soft: #DCEFE3;
+    --bad: #A3402F;
+    --bad-soft: #F6DEDA;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20,32,28,0.06), 0 6px 20px rgba(20,32,28,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151A;
+      --panel: #171E24;
+      --panel-2: #1D262D;
+      --border: #2A343C;
+      --text: #E7EDEB;
+      --muted: #8CA098;
+      --accent: #E0A840;
+      --accent-soft: #3A311C;
+      --good: #6FC298;
+      --good-soft: #163024;
+      --bad: #E28271;
+      --bad-soft: #33201C;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151A;
+    --panel: #171E24;
+    --panel-2: #1D262D;
+    --border: #2A343C;
+    --text: #E7EDEB;
+    --muted: #8CA098;
+    --accent: #E0A840;
+    --accent-soft: #3A311C;
+    --good: #6FC298;
+    --good-soft: #163024;
+    --bad: #E28271;
+    --bad-soft: #33201C;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+  header.top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    cursor: pointer;
+  }
+  header.top h1 {
+    font-size: 19px;
+    letter-spacing: 0.2px;
+    margin: 0;
+  }
+  header.top .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  h2.section-title {
+    font-size: 13px;
+    text-transform: none;
+    color: var(--muted);
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  .mode-tabs button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-tabs button.active {
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .section-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .section-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--panel-2);
+  }
+  .section-row.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .section-row .name { font-size: 14px; font-weight: 500; }
+  .section-row .count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .radio-dot, .check-box {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .check-box { border-radius: 4px; }
+  .section-row.selected .radio-dot, .section-row.selected .check-box { border-color: var(--accent); }
+  .section-row.selected .radio-dot::after {
+    content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  }
+  .section-row.selected .check-box::after {
+    content: '✓'; font-size: 11px; color: var(--accent); font-weight: 700;
+  }
+  .row-flex { display: flex; align-items: center; gap: 10px; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 2px;
+    font-size: 14px;
+  }
+  .toggle-row + .toggle-row { border-top: 1px solid var(--border); }
+  .switch {
+    width: 38px; height: 22px; border-radius: 20px;
+    background: var(--border);
+    position: relative; cursor: pointer; flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .switch.on { background: var(--accent); }
+  .switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--panel);
+    transition: transform 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .switch.on::after { transform: translateX(16px); }
+  .pool-line {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    margin: 10px 0 14px;
+  }
+  button.primary {
+    width: 100%;
+    background: var(--accent);
+    color: #1A1204;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  button.ghost {
+    width: 100%;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .history-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item .label { color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+  .history-item .score { font-weight: 700; }
+  .history-item .trend { font-family: var(--mono); margin-left: 6px; }
+  .trend.up { color: var(--good); }
+  .trend.down { color: var(--bad); }
+  .trend.flat { color: var(--muted); }
+  .best-line { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .empty-note { font-size: 13px; color: var(--muted); }
+
+  /* Quiz screen */
+  .progress-bar {
+    position: sticky; top: env(safe-area-inset-top, 0px);
+    height: 5px; background: var(--border);
+    border-radius: 3px; overflow: hidden; z-index: 5; margin-bottom: 16px;
+  }
+  .progress-bar > div { height: 100%; background: var(--accent); transition: width 0.2s; }
+  .quiz-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .quiz-meta .timer { color: var(--text); font-weight: 600; }
+  .quiz-meta .timer.low { color: var(--bad); }
+  .q-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px;
+    scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 48px);
+  }
+  .q-card.active { border-color: var(--accent); }
+  .q-num { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .q-text { font-size: 15px; line-height: 1.45; margin-bottom: 12px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
+    margin-bottom: 7px; cursor: pointer; font-size: 14px; line-height: 1.4;
+    background: var(--panel-2);
+  }
+  .opt .letter {
+    font-family: var(--mono); font-weight: 700; font-size: 12px;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 5px;
+    width: 20px; height: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .letter { border-color: var(--accent); color: var(--accent); }
+  .opt.correct { border-color: var(--good); background: var(--good-soft); }
+  .opt.correct .letter { border-color: var(--good); color: var(--good); }
+  .opt.incorrect { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.incorrect .letter { border-color: var(--bad); color: var(--bad); }
+  .submit-bar {
+    position: sticky; bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bg); padding: 12px 0 4px; margin-top: 6px;
+  }
+  .submit-bar .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* Results */
+  .score-hero { text-align: center; padding: 10px 0 18px; }
+  .score-hero .big { font-family: var(--mono); font-size: 44px; font-weight: 700; }
+  .score-hero .pass { color: var(--good); }
+  .score-hero .fail { color: var(--bad); }
+  .score-hero .verdict { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .breakdown-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0; font-size: 13.5px; border-bottom: 1px solid var(--border);
+  }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row .bfrac { font-family: var(--mono); color: var(--muted); }
+  .results-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .results-actions button { flex: 1; }
+
+  .infobtn { width:auto; display:inline-block; padding:7px 12px; margin:4px 0 0; font-size:12.5px; }
+  .infobox { margin-top:10px; padding:11px 12px; border:1px solid var(--accent); background:var(--accent-soft); border-radius:8px; font-size:13.5px; line-height:1.5; }
+  .infobox strong { display:block; margin-bottom:4px; }
+  details.rev { border-bottom:1px solid var(--border); padding:9px 0; font-size:13.5px; }
+  details.rev:last-child { border-bottom:none; }
+  details.rev summary { cursor:pointer; line-height:1.4; }
+  details.rev .infobox { margin-top:8px; }
+  kbd {
+    font-family: var(--mono); font-size: 11px; border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 5px; background: var(--panel-2);
+  }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    display: flex; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  .modal {
+    background: var(--panel); border-radius: var(--radius); padding: 20px;
+    max-width: 340px; width: 100%; box-shadow: var(--shadow);
+  }
+  .modal p { font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+  .modal .actions { display: flex; gap: 8px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   QUESTION BANK — replace this with your own questions.
+   Each question needs: section, question, options (array),
+   and correct (index of the right option, 0-based).
+   Add as many sections / questions as you like.
+   ============================================================ */
+const QUESTIONS = [
+  { section: "ATC – Air Traffic Control", question: "What is meant by the manoeuvring area at an airport?", options: ["Taxiway and runways", "Apron and taxiways", "The runway only", "Taxiway, apron and runway"], correct: 0, info: "Manoeuvring area = runways and taxiways only; aprons are a separate area." },
+  { section: "ATC – Air Traffic Control", question: "Which ATC service is responsible for the control zone?", options: ["Tower service (TWR)", "Area control (ACC)", "Approach service (APP)", "Aerodrome Flight Information Service (AFIS)"], correct: 0, info: "TWR controls aerodrome traffic and the control zone (CTR) around the airport." },
+  { section: "ATC – Air Traffic Control", question: "What is the standard colour of runway markings?", options: ["Green", "White", "Yellow", "Red"], correct: 1, info: "Runway markings are white; taxiway markings are yellow." },
+  { section: "ATC – Air Traffic Control", question: "What is the purpose of STCA?", options: ["To warn the pilots when 2 aircraft are in close proximity of each other", "To warn the controller when 2 aircraft are in close proximity of each other", "To warn the pilot when the aircraft is approaching dangerous terrain", "To warn the pilot when the aircraft is approaching a restricted airspace"], correct: 1, info: "STCA is a ground-based safety net that alerts the controller (not pilots) to predicted loss of separation." },
+  { section: "ATC – Air Traffic Control", question: "What is the colour of the threshold lights of a runway?", options: ["White", "Red", "Blue", "Green"], correct: 3, info: "Threshold lights are green; red lights mark the runway end." },
+  { section: "ATC – Air Traffic Control", question: "What planning tool is used to assist in planning the arrival sequence of aircraft at an airport?", options: ["DMAN", "AMAN", "MTCD", "ACAS"], correct: 1, info: "AMAN sequences arrivals; DMAN is its departure counterpart. MTCD detects conflicts, ACAS is airborne." },
+  { section: "ATC – Air Traffic Control", question: "Where is the APP service operating?", options: ["In uncontrolled airspace", "In the TMA", "On the ground", "Above flight level 200"], correct: 1, info: "APP provides approach control in the TMA, the terminal area around busy airports." },
+  { section: "ATC – Air Traffic Control", question: "What is the En-route airspace controlled by a controller called?", options: ["TIA", "CTR", "TMA", "CTA"], correct: 3, info: "CTA is controlled en-route airspace. TMA is terminal, CTR is the zone around an aerodrome, TIA is uncontrolled." },
+  { section: "ATC – Air Traffic Control", question: "What is the colour of the taxiway centre light?", options: ["Red", "Blue", "White", "Green"], correct: 3, info: "Taxiway centreline lights are green; taxiway edge lights are blue." },
+  { section: "ATC – Air Traffic Control", question: "Which of these types of airspaces are uncontrolled?", options: ["CLC - Class C airspace", "TMA – Terminal Area", "CTR – Control Zone", "TIZ – Traffic Information Zone"], correct: 3, info: "A TIZ is uncontrolled and only provides traffic information. TMA, CTR and Class C are controlled." },
+  { section: "ATC – Air Traffic Control", question: "Which of these systems are ground based safety nets?", options: ["STCA", "TCAS", "GPWS", "ACAS"], correct: 0, info: "STCA is the ground-based safety net. TCAS, ACAS and GPWS are airborne systems." },
+  { section: "ATC – Air Traffic Control", question: "What type of airspace is surrounding an AFIS unit?", options: ["TIA", "TMA", "CIA", "CTR"], correct: 0, info: "A TIA (Traffic Information Area) surrounds an AFIS unit. It is uncontrolled airspace." },
+  { section: "ATC – Air Traffic Control", question: "What is a PAPI?", options: ["An instrument to measure cloud base", "An electronic glide path", "A short term conflict alert system for a runway", "A visual approach path indicator"], correct: 3, info: "PAPI is a Precision Approach Path Indicator: red/white lights show the pilot if they are on the glide path." },
+  { section: "ATC – Air Traffic Control", question: "Decode MTCD", options: ["Maximum traffic condition decoder", "Medium Term Conflict Detection", "Minimum terrain clearance detector", "Minimum traffic conflict display"], correct: 1, info: "MTCD is Medium Term Conflict Detection: it predicts conflicts minutes ahead from flight trajectories." },
+  { section: "ATC – Air Traffic Control", question: "What is the purpose of the approach lights?", options: ["To guide the pilot to the runway during approach", "To indicate the glide slope angle to the runway", "To indicate the entry points of the runway", "To indicate the runway edge"], correct: 0, info: "Approach lights give visual guidance from the approach path to the runway threshold. PAPI shows glide slope." },
+  { section: "ATC – Air Traffic Control", question: "What is indicated by the RWY designator?", options: ["The magnetic orientation of the runway", "The classification of the ILS system", "The remaining runway length", "The number of runways at the airport"], correct: 0, info: "The runway number is the magnetic heading in tens of degrees (e.g. 27 means about 270°)." },
+  { section: "ATC – Air Traffic Control", question: "What ATC tool is used to warn controller when an aircraft is approaching dangerous terrain?", options: ["MSAW", "GPWS", "TCAS", "STCA"], correct: 0, info: "MSAW is the ground-based warning for the controller. GPWS is the airborne equivalent for the pilot." },
+  { section: "ATC – Air Traffic Control", question: "What airspace is surrounding a controlled airport?", options: ["CTR", "CTA", "TWR", "TMA"], correct: 0, info: "A CTR protects the airspace around a controlled aerodrome, from the surface upwards." },
+  { section: "ATC – Air Traffic Control", question: "What is the purpose of GPWS?", options: ["To warn the pilots when 2 aircraft are in close proximity of each other", "To warn the controller when 2 aircraft are in close proximity of each other", "To warn the pilot when the aircraft is approaching dangerous terrain", "To warn the pilot when the aircraft is approaching a restricted airspace"], correct: 2, info: "GPWS is airborne and warns pilots of terrain. The controller-side equivalent is MSAW." },
+  { section: "ATC – Air Traffic Control", question: "What is a SID?", options: ["A visual landing aid", "An instrument approach procedure", "A standard instrument arrival", "A Standard Instrument Departure"], correct: 3, info: "SID = Standard Instrument Departure. A STAR is the arrival equivalent." },
+  { section: "ATM – Air Traffic Management", question: "Which area of responsibility is handled by WMO?", options: ["Radars", "Aviation", "Weather", "Radio spectrum"], correct: 2, info: "WMO (World Meteorological Organization) is the UN body responsible for weather." },
+  { section: "ATM – Air Traffic Management", question: "What is one of the tasks of the ITU?", options: ["Coordinate the shared global use of the radio spectrum", "Coordinate the shared European airspace", "Coordinate the reporting of weather phenomena", "Coordinate the use of SSR codes"], correct: 0, info: "ITU coordinates global radio spectrum use and satellite orbits." },
+  { section: "ATM – Air Traffic Management", question: "What is EASA?", options: ["European agency and regulator for civil aviation established by the European Union", "European Satellite navigation system", "European company responsible for Maastricht upper area control centre", "European agency for assigning SSR codes"], correct: 0, info: "EASA is the EU agency that regulates civil aviation safety." },
+  { section: "ATM – Air Traffic Management", question: "What does ICAO abbreviation SARPs stand for?", options: ["ICAO situation and response project", "ICAO worldwide convention", "ICAO standards and recommended practices", "ICAO standard guidelines and manuals"], correct: 2, info: "SARPs are ICAO Standards and Recommended Practices, published in the Annexes." },
+  { section: "ATM – Air Traffic Management", question: "What is the AIRAC system?", options: ["Permanent changes to the AIS service", "Update cycles of the AIP", "A flight plan distribution system", "A distribution method for NOTAMs"], correct: 1, info: "AIRAC publishes AIP changes on fixed 28-day cycles so everyone updates at once." },
+  { section: "ATM – Air Traffic Management", question: "What is an objective of FIS?", options: ["To assist military aircraft receive information about potential targets", "Provide pre-flight information and briefings to pilot before departure", "Provide control service in aircraft inside a control zone", "To provide information useful for the safe and efficient conduct of flight"], correct: 3, info: "FIS gives information useful for safe, efficient flight. It does not control traffic." },
+  { section: "ATM – Air Traffic Management", question: "Which operator is responsible for the European AIS database?", options: ["EUROCONTROL", "ITU", "ECAC", "IFATSEA"], correct: 0, info: "EUROCONTROL operates the European AIS Database (EAD)." },
+  { section: "ATM – Air Traffic Management", question: "What ATM service consists of ACC, APP and TWR services?", options: ["ATFCM", "ATC", "FIS", "AIS"], correct: 1, info: "The ATC service is made up of ACC (area), APP (approach) and TWR (tower)." },
+  { section: "ATM – Air Traffic Management", question: "What are the ISO-9000 principles?", options: ["ATSEP training scheme", "Quality management principles", "Safety management principles", "Airside safety guidelines"], correct: 1, info: "ISO 9000 is a family of quality management standards and principles." },
+  { section: "ATM – Air Traffic Management", question: "What was established with the Chicago Convention?", options: ["ICAO", "ECAC", "EASA", "WMO"], correct: 0, info: "The 1944 Chicago Convention created ICAO." },
+  { section: "ATM – Air Traffic Management", question: "What is a feature of a safety management system?", options: ["Achieving good safety record by reducing reports", "Setting safety goals and report and investigate accidents and incidents", "Finding out who made a mistake and punishing them", "Forwarding reports to police for investigation"], correct: 1, info: "An SMS sets safety goals and encourages reporting and investigation to learn, not to punish." },
+  { section: "ATM – Air Traffic Management", question: "What ANS service prevents collisions and maintains orderly flow of traffic?", options: ["ATC", "APP", "ALR", "FIS"], correct: 0, info: "ATC prevents collisions and keeps traffic flowing in an orderly way." },
+  { section: "ATM – Air Traffic Management", question: "What is an objective of the SAR service?", options: ["To provide control and information to aircraft in flight", "To provide search and rescue services within a defined area", "To provide pre-flight information and briefing to pilots before departure", "To provide weight and balance calculations"], correct: 1, info: "SAR (search and rescue) finds and assists aircraft in distress within a defined area." },
+  { section: "ATM – Air Traffic Management", question: "Generic term for FIS, alerting, advisory and ATC services?", options: ["ATS", "ASM", "ALR", "FIS"], correct: 0, info: "ATS is the umbrella term covering FIS, alerting, advisory and ATC services." },
+  { section: "ATM – Air Traffic Management", question: "What is AIS an abbreviation for?", options: ["Airport inflight service", "Aeronautical information supplier", "Aeronautical inflight service", "Aeronautical information service"], correct: 3, info: "AIS stands for Aeronautical Information Service." },
+  { section: "ATM – Air Traffic Management", question: "What parts is the AIP made up of?", options: ["A and B", "GEN, AIC and AD", "GEN, ENR and AD", "GEN, AD and AIRAC"], correct: 2, info: "The AIP has three parts: GEN (general), ENR (en-route) and AD (aerodromes)." },
+  { section: "ATM – Air Traffic Management", question: "What is included in initial training of ATSEPs?", options: ["Systems and equipment training", "SMC and conversion training", "Basic and qualification training", "Refresher and emergency training"], correct: 2, info: "Initial ATSEP training is Basic training followed by Qualification training." },
+  { section: "ATM – Air Traffic Management", question: "Which international organisation unites ATSEP associations worldwide?", options: ["IFATSEA", "ACI", "IATA", "CANSO"], correct: 0, info: "IFATSEA is the International Federation of ATSEP Associations." },
+  { section: "ATM – Air Traffic Management", question: "Service provided for giving information useful for safe and efficient conduct of flight?", options: ["FIS", "MEY", "CNS", "AIS"], correct: 0, info: "FIS provides information for the safe and efficient conduct of flights." },
+  { section: "ATM – Air Traffic Management", question: "How does ATFCM regulate capacity?", options: ["By issuing slot messages so aircraft wait on the ground instead of in the air", "By issuing slot messages so aircraft hold in the air", "By issuing slot messages so separation can be reduced", "By increasing the number of controllers"], correct: 0, info: "ATFCM issues slots that hold aircraft on the ground, which is safer and cheaper than holding in the air." },
+  { section: "ATM – Air Traffic Management", question: "What is one of the key tasks of an ATSEP?", options: ["Performing maintenance on CNS/ATM systems and equipment", "Performing maintenance on aircraft systems", "Performing maintenance on airport buildings", "Performing maintenance on company cars"], correct: 0, info: "ATSEPs maintain CNS/ATM systems and equipment, not aircraft or buildings." },
+  { section: "ATM – Air Traffic Management", question: "What type of information does a NOTAM contain?", options: ["Temporary changes of operational importance", "Tropical cyclones and hurricanes", "Flight plan delays", "Temporary changes in weather"], correct: 0, info: "A NOTAM notifies temporary changes of operational importance, such as facility outages or hazards." },
+  { section: "ATM – Air Traffic Management", question: "What service describes the dynamic, integrated management of air traffic and airspace?", options: ["FIS", "APP", "SAR", "ATM"], correct: 3, info: "ATM is the dynamic integrated management of air traffic and airspace (ATS, ASM, ATFCM)." },
+  { section: "ATM – Air Traffic Management", question: "The SESAR project aims to:", options: ["Merging Sweden and Denmark together", "Improving technological infrastructure where the end goal is a Single European Sky", "Ensure EUROCONTROL controls all upper airspace in Europe", "Importing the American system to Europe"], correct: 1, info: "SESAR is the technology programme behind the Single European Sky." },
+  { section: "ATM – Air Traffic Management", question: "What is ICAO?", options: ["A specialised UN agency for the safe and orderly development of civil aviation worldwide", "A specialized EU agency for international telecommunication", "A specialized EU agency for civilian aviation", "A specialized UN agency for Meteorology"], correct: 0, info: "ICAO is the UN specialised agency for civil aviation. EASA is the EU one." },
+  { section: "ATM – Air Traffic Management", question: "What is an ICAO annex?", options: ["The new extension building of ICAO HQ", "The ICAO blog", "A subdivision of ICAO regulation aviation security", "ICAO regulation documents"], correct: 3, info: "ICAO Annexes are the regulation documents that contain the SARPs." },
+  { section: "ATM – Air Traffic Management", question: "What type of information is not provided by AIS?", options: ["Weight and balance information", "SNOWTAMs", "NOTAMs", "Aeronautical information publications"], correct: 0, info: "AIS does not provide weight and balance; that is the operator's responsibility." },
+  { section: "ATM – Air Traffic Management", question: "What is an objective of the AIS service?", options: ["To ensure aircraft are separated in uncontrolled airspace", "To provide weight and balance information before departure", "To provide pre-flight planning and briefing to pilots", "To provide flight information to aircraft in the air"], correct: 2, info: "AIS provides pre-flight planning information and briefings. In-flight information is FIS." },
+  { section: "ATM – Air Traffic Management", question: "What is the concept of airspace management?", options: ["To ensure unauthorised aircraft don't fly into controlled airspace", "To divide the available airspace between different civilian and military users", "To maintain surveillance over closed and restricted airspace", "To reduce the amount of airspace for general aviation"], correct: 1, info: "Airspace management divides airspace between civil and military users, flexibly." },
+  { section: "ATM – Air Traffic Management", question: "What time system is used in aviation?", options: ["UTC time", "Summer standard time", "Standard local time", "GMM time"], correct: 0, info: "Aviation uses UTC worldwide to avoid time zone and daylight saving confusion." },
+  { section: "COM – Communications", question: "Which of the following are providers of ACARS connection?", options: ["SITA", "ARINC", "British Telecom (BT)", "Eurocontrol"], correct: [0, 1], info: "SITA and ARINC are the two ACARS service providers." },
+  { section: "COM – Communications", question: "Which of the following is correct regarding SWIM?", options: ["SWIM is used as the communication network for AFTN", "SWIM is a successor of Pan European Network Services", "It is a set of designed hardware provided by Eurocontrol to exchange information", "SWIM is a set of Standards, Infrastructure and Governance enabling ATM information Exchange services"], correct: 3, info: "SWIM is a set of standards, infrastructure and governance for sharing ATM information, not just hardware." },
+  { section: "COM – Communications", question: "What approximate range can be expected for line of sight propagation?", options: ["It depends on solar activity and can be far beyond the visible horizon", "It can cross freely along the curvature of the earth", "Slightly beyond the visible horizon", "About 50 nautical miles"], correct: 2, info: "VHF/UHF line of sight reaches slightly beyond the visible horizon because of slight wave bending." },
+  { section: "COM – Communications", question: "What is PENS?", options: ["A circuit switched message handling system based on X.25", "A datalink on the VHF band for exchanging airline operational messages", "A dedicated transmission line for OLDI and surveillance data", "An IP-based aeronautical telecommunication network"], correct: 3, info: "PENS is the IP-based network that replaced older X.25 circuit-based networks." },
+  { section: "COM – Communications", question: "What is meant by a duplex communication system?", options: ["Telecommunication between two stations can take place in only one direction", "Telecommunication between two stations can take place in only one direction at a time", "Telecommunication to transmit VHF radio over a telephone line", "Telecommunication between two stations can take place in both directions simultaneously"], correct: 3, info: "Duplex = both directions at once. Half duplex = one at a time. Simplex = one way only." },
+  { section: "COM – Communications", question: "What is meant by refraction of a radio wave?", options: ["Bending of a wave when it encounters an obstacle", "Re-radiation of a wave in different directions", "The change in direction of propagation of a wave due to change in its transmission medium", "The radio wave is absorbed when passing from one medium to another"], correct: 2, info: "Refraction is a change in direction of a wave when it passes into a different medium." },
+  { section: "COM – Communications", question: "What is the method to change properties like amplitude or frequency of a periodic wave to convey a message?", options: ["Band-pass filtering", "Propagation", "Multiplexing", "Modulation"], correct: 3, info: "Modulation varies a wave's amplitude, frequency or phase to carry information." },
+  { section: "COM – Communications", question: "Which communication system uses the VDL Mode 2 data link?", options: ["CPDLC", "AFTN", "ATIS", "ADS-B"], correct: 0, info: "CPDLC uses VDL Mode 2. AFTN is ground messaging, ATIS is a broadcast, ADS-B is surveillance." },
+  { section: "COM – Communications", question: "What is meant by circuit switching?", options: ["A method that digitalises analogue data into a digital bit stream", "A method that divides data into packets before transmission", "A method that establishes a dedicated communication channel through the network before nodes may communicate", "A method that allows several circuits to communicate on the same transmission path"], correct: 2, info: "Circuit switching sets up a dedicated channel first (like a phone call). Packet switching splits data into packets." },
+  { section: "COM – Communications", question: "What technique is used to share several transmissions on the same transmission path?", options: ["Baseband transmission", "Multiplexing", "Modulation", "Quantising"], correct: 1, info: "Multiplexing lets several transmissions share one path (time or frequency division)." },
+  { section: "COM – Communications", question: "What message handling system is used to exchange flight plans and MET messages between ATS units?", options: ["AFTN", "ATIS", "CPDLC", "OLDI"], correct: 0, info: "AFTN (now being replaced by AMHS) carries flight plans and MET messages between ATS units." },
+  { section: "COM – Communications", question: "What communication system allows a controller and aircraft to communicate via data link text messages?", options: ["AFTN", "CIDIN", "SELCAL", "CPDLC"], correct: 3, info: "CPDLC is the controller-pilot data link for text messages. SELCAL is just an alerting call." },
+  { section: "COM – Communications", question: "What aeronautical service is used between 118–137 MHz?", options: ["Voice communication on the HF band", "Data link communication over oceanic airspace", "Voice communication on the VHF band", "Voice communication on the UHF band"], correct: 2, info: "118–137 MHz is the VHF airband used for aeronautical voice." },
+  { section: "COM – Communications", question: "Which connections are normally used for ground-ground communication between ATS units?", options: ["Telephone or intercom connections", "VHF radiotelephony", "UHF radiotelephony", "CPDLC"], correct: 0, info: "Ground-to-ground ATS links use telephone or intercom. Radio and CPDLC are air-ground." },
+  { section: "COM – Communications", question: "What is the functionality of the radio receiver?", options: ["Detect and decide whether a message is strong enough for the demodulator", "Only amplify the signal and present it through loudspeakers", "Amplify the carrier wave and bring it to loudspeakers", "Amplify and demodulate the signal to make it audible and pass it to the loudspeakers"], correct: 3, info: "A receiver amplifies and demodulates the signal so audio reaches the loudspeaker." },
+  { section: "COM – Communications", question: "What is SELCAL?", options: ["A selective communication system using written messages", "A selective HF voice communication system", "A selective calling system that allows a ground radio operator to alert an aircrew that communication is required", "A selective telephone system for inter-centre communication"], correct: 2, info: "SELCAL sends a coded tone to alert one aircraft that the ground wants to talk, so crews need not listen constantly." },
+  { section: "COM – Communications", question: "How is the relationship between wavelength and frequency?", options: ["The lower the frequency, the shorter the wavelength", "The higher the frequency, the more distorted the wavelength", "The lower the frequency, the longer the wavelength", "The higher the frequency, the longer the wavelength"], correct: 2, info: "Wavelength = speed of light ÷ frequency, so lower frequency means longer wavelength." },
+  { section: "COM – Communications", question: "What is the purpose of the PTT button on a radio?", options: ["To inhibit weak signals", "To activate the radio transmitter", "To allow incoming communication", "To select another frequency"], correct: 1, info: "PTT (push-to-talk) keys the transmitter." },
+  { section: "COM – Communications", question: "What function of an electromagnetic wave is described in hertz?", options: ["Speed", "Amplitude", "Wavelength", "Frequency"], correct: 3, info: "Frequency is measured in hertz (cycles per second)." },
+  { section: "COM – Communications", question: "Which of the following protocols are Voice over IP signalling protocols?", options: ["Qsig", "Media Gateway Control Protocol (MGCP)", "H.323 protocols", "Session Initiation Protocol (SIP)"], correct: 3, info: "SIP is the VoIP signalling standard used in ATC (EUROCAE ED-137). Qsig is for PBX links; H.323 and MGCP are older and not used in ED-137." },
+  { section: "COM – Communications", question: "What is the storage requirement for recordings of voice communication?", options: ["60 days", "3 days", "30 days", "90 days"], correct: 2, info: "Voice recordings must be kept for 30 days." },
+  { section: "COM – Communications", question: "What functionality enables the VCS to select the receiver with best reception?", options: ["CLIMAX", "BSS", "Squelch", "TX"], correct: 1, info: "BSS (Best Signal Selection) picks the receiver with the best signal for the VCS." },
+  { section: "COM – Communications", question: "What is an example of the aeronautical fixed telecommunication service?", options: ["VOLMET", "AMHS", "VDLM2", "ACARS"], correct: 1, info: "AMHS is the fixed service that replaces AFTN. VDLM2 and ACARS are mobile data links; VOLMET is a broadcast." },
+  { section: "DAT – Data Processing", question: "What is the purpose of SASS-C?", options: ["A tool in the ARTAS tracker for track smoothing", "A tool to convert surveillance data to ASTERIX format", "A tool to distribute surveillance data", "A tool to analyse plot and Tracker Performance"], correct: 3, info: "SASS-C analyses plot and tracker performance (e.g. ARTAS). It does not smooth tracks or convert data." },
+  { section: "DAT – Data Processing", question: "What is the standard protocol for surveillance data?", options: ["OLDI", "OBELIX", "ASTERIX", "ADEXP"], correct: 2, info: "ASTERIX is the standard for surveillance data. ADEXP and OLDI are for flight data." },
+  { section: "DAT – Data Processing", question: "What is a function of surveillance data processing?", options: ["Track initiation", "AMAN", "Flight plan distribution", "ICAO FPL to ADEXP conversion"], correct: 0, info: "Track initiation is a surveillance data processing function. The others belong to flight data processing." },
+  { section: "DAT – Data Processing", question: "Which of the following is an input source to a surveillance data processing system?", options: ["AFTN and AMHS", "PSR and SSR", "NMOC", "OLDI"], correct: 1, info: "Surveillance processing takes input from sensors such as PSR and SSR. AFTN/AMHS feed flight data." },
+  { section: "DAT – Data Processing", question: "What planning tool is used to optimise flow of departing traffic from an airport?", options: ["FLEG", "AMAN", "MONA", "DMAN"], correct: 3, info: "DMAN optimises departures. AMAN handles arrivals." },
+  { section: "DAT – Data Processing", question: "What is the purpose of APW?", options: ["To warn pilots when an aircraft is approaching restricted airspace", "To warn the controller when an aircraft is approaching dangerous terrain", "To warn the controller when 2 aircraft are in close proximity of each other", "To warn the controller when an aircraft is approaching restricted airspace"], correct: 3, info: "APW (Area Proximity Warning) warns the controller of aircraft approaching restricted airspace." },
+  { section: "DAT – Data Processing", question: "What is SSR code 7700 reserved for?", options: ["Radio communication failure", "Ground transponder monitoring", "General emergency", "Unlawful interference"], correct: 2, info: "7700 = general emergency. 7600 = radio failure, 7500 = unlawful interference." },
+  { section: "DAT – Data Processing", question: "What part of a surveillance data processing system converts and distributes surveillance data?", options: ["ARTAS", "ADEXP", "RMCDE", "OLDI"], correct: 2, info: "RMCDE (Radar Message Conversion and Distribution Equipment) converts and distributes surveillance data." },
+  { section: "DAT – Data Processing", question: "What is a function of a flight data processing system?", options: ["Plot selection", "Plot to track association", "SSR code management", "Mono radar tracking"], correct: 2, info: "SSR code management is an FDPS function. The rest are surveillance processing." },
+  { section: "DAT – Data Processing", question: "What is a function of a surveillance data processing system?", options: ["Route processing", "Strip distribution", "OLDI", "Track processing"], correct: 3, info: "Track processing is surveillance. Route processing, strips and OLDI are flight data functions." },
+  { section: "DAT – Data Processing", question: "What function of the flight data processing system allows for automated coordination and transfer of control between ATC units?", options: ["ORCAM", "ACARS", "OLDI", "ACAMS"], correct: 2, info: "OLDI automates coordination and transfer of control between ATC units." },
+  { section: "DAT – Data Processing", question: "Which inputs are considered in route extraction and flight trajectory predictions?", options: ["Transponder code", "Aircraft performance", "Surveillance infrastructure", "Mode S capabilities"], correct: 1, info: "Trajectory prediction uses aircraft performance data along with the route." },
+  { section: "DAT – Data Processing", question: "What ground based safety net is used to monitor an aircraft during the ILS approach?", options: ["FLEG", "GPWS", "APM", "AMAN"], correct: 2, info: "APM (Approach Path Monitor) watches aircraft on ILS approach and alerts the controller." },
+  { section: "DAT – Data Processing", question: "What is Multi sensor tracking?", options: ["A technique to associate several flight plans to one track", "A technique to combine several tracks into one plot", "A technique to combine several plots into one track", "A technique to assess the performance of the ARTAS tracker"], correct: 2, info: "Multi-sensor tracking combines plots from several sensors into a single track." },
+  { section: "DAT – Data Processing", question: "What is the purpose of MONA?", options: ["To optimise the departure flow at an airport", "To sequence the flow of arriving traffic", "To monitor the aircraft is following the planned trajectories", "To give an early warning of potential conflicts between 2 aircraft"], correct: 2, info: "MONA monitors conformance to the planned trajectory. MTCD and STCA warn of conflicts." },
+  { section: "DAT – Data Processing", question: "Which alternative is a function related to the FDPS?", options: ["Coordination and Transfer (OLDI)", "ASTERIX conversion", "STCA", "Multi sensor tracking"], correct: 0, info: "OLDI coordination and transfer is an FDPS function. ASTERIX, STCA and tracking are surveillance." },
+  { section: "DAT – Data Processing", question: "Which of the following is an input source to a Flight Data Processing system?", options: ["SSR", "MLAT", "ADS-B", "AFTN"], correct: 3, info: "AFTN delivers flight plans to the FDPS. SSR, MLAT and ADS-B feed surveillance." },
+  { section: "DAT – Data Processing", question: "What is the purpose of ground based safety nets?", options: ["To relieve the controller for continuous monitoring of the surveillance display", "To warn pilots of an increased risk of accidents", "To produce alerts to controllers of an increased risk to flight safety", "To increase sector/airspace capacity"], correct: 2, info: "Safety nets are a last line of defence that alert controllers to increased risk. They do not replace monitoring." },
+  { section: "DAT – Data Processing", question: "What is a surveillance based safety net for the air traffic controller?", options: ["GPWS", "MTCD", "STCA", "TCAS"], correct: 2, info: "STCA is surveillance-based. MTCD uses flight data, while GPWS and TCAS are airborne." },
+  { section: "MET – Meteorology", question: "What is a ceilometer measuring?", options: ["Cloud base", "Wind", "Temperature", "Visibility / RVR"], correct: 0, info: "A ceilometer measures cloud base height." },
+  { section: "MET – Meteorology", question: "Which weather report is describing the observed meteorological conditions at an aerodrome?", options: ["SIGMET", "AIRMET", "TAF", "METAR"], correct: 3, info: "METAR is the observation; TAF is the forecast; SIGMET and AIRMET are advisories." },
+  { section: "MET – Meteorology", question: "What is the anemometer measuring?", options: ["Cloud base", "Visibility", "Wind", "Runway visual range"], correct: 2, info: "An anemometer measures wind speed and direction." },
+  { section: "MET – Meteorology", question: "What is the strong band of wind in the upper portion of the troposphere called?", options: ["Karman", "Hurricanes", "Jetstreams", "Cyclones"], correct: 2, info: "Jet streams are strong, narrow bands of wind in the upper troposphere." },
+  { section: "MET – Meteorology", question: "What is an ATIS broadcasting?", options: ["The weather forecast for a list of aerodromes", "Traffic information", "Significant weather phenomena", "Essential aerodrome information like weather and runway in use"], correct: 3, info: "ATIS continuously broadcasts essential aerodrome information such as weather and runway in use." },
+  { section: "MET – Meteorology", question: "What term is used to describe local air pressure reduced to mean sea level?", options: ["QDM", "QFE", "QNE", "QNH"], correct: 3, info: "QNH is local pressure reduced to mean sea level. QFE is pressure at aerodrome level; QNE is 1013 hPa." },
+  { section: "MET – Meteorology", question: "What meteorological parameter is measured with a Transmissometer?", options: ["Visibility", "Wind", "Relative humidity", "Cloud height"], correct: 0, info: "Transmissometers measure visibility (the basis of RVR)." },
+  { section: "MET – Meteorology", question: "What is meant by RVR?", options: ["The greatest distance observed from the tower", "The range over which a pilot on an approach can see the approach lights", "The intensity of the runway and approach lights", "The range over which a pilot on the centre line of the runway can see the runway lights or runway markings"], correct: 3, info: "RVR is the distance a pilot on the runway centreline can see lights or markings." },
+  { section: "MET – Meteorology", question: "What is wake turbulence?", options: ["Turbulence generated by strong crosswinds", "Turbulence generated by jetstreams", "Turbulence generated by the passage of an aircraft in flight", "Turbulence generated when wind is blowing over a mountain"], correct: 2, info: "Wake turbulence comes from vortices created by an aircraft in flight." },
+  { section: "MET – Meteorology", question: "How is wind reported?", options: ["As strong as possible", "The vertical direction and wind velocity", "The direction the wind is blowing to and wind velocity", "The direction the wind is blowing from and wind velocity"], correct: 3, info: "Wind direction is always reported as where the wind blows FROM." },
+  { section: "MET – Meteorology", question: "What is a TAF?", options: ["A weather forecast for an entire FIR", "A weather forecast for an aerodrome", "A weather observation for an aerodrome", "Runway visual range observations"], correct: 1, info: "A TAF is the weather forecast for an aerodrome." },
+  { section: "MET – Meteorology", question: "What is a SIGMET?", options: ["A weather forecast related to an aerodrome", "Information about RVR and cloud base", "A weather report from an aerodrome", "A weather advisory concerning significant meteorological phenomena"], correct: 3, info: "A SIGMET is an advisory about significant weather such as thunderstorms or severe turbulence." },
+  { section: "MET – Meteorology", question: "What is QFE?", options: ["The same as flight level", "Pressure setting when altimeter is set to 1013 hPa", "Local air pressure reduced to mean sea level", "Local air pressure at the highest portion of the landing area"], correct: 3, info: "QFE is pressure at aerodrome elevation, so the altimeter reads zero on landing." },
+  { section: "MET – Meteorology", question: "What are the lines on a weather chart connecting points of equal pressure called?", options: ["Isotaks", "Pressure lines", "Fronts", "Isobars"], correct: 3, info: "Isobars connect points of equal pressure." },
+  { section: "MET – Meteorology", question: "What instrument is used to measure air pressure?", options: ["Altimeter", "Hygrometer", "Barometer", "Anemometer"], correct: 2, info: "A barometer measures air pressure. An altimeter uses pressure to show height." },
+  { section: "MET – Meteorology", question: "Which cloud type is regarded the most hazardous to aircraft in flight?", options: ["Altocumulus", "Cumulonimbus", "Cirrus", "Nimbostratus"], correct: 1, info: "Cumulonimbus brings turbulence, icing, hail and lightning, so it is the most hazardous." },
+  { section: "NAV – Navigation", question: "Altimeter is a device that measures:", options: ["The continuous dead-reckoning position of the aircraft", "The barometric air pressure and displays the height of the aircraft with reference to mean sea level (MSL)", "The distance to touchdown", "The distance to other aircraft in horizontal level"], correct: 1, info: "An altimeter measures pressure and shows height above a pressure datum, such as mean sea level." },
+  { section: "NAV – Navigation", question: "What is variation?", options: ["The angle between course and heading of an aircraft", "The difference between true and magnetic north", "The drift angle due to crosswind", "The difference between magnetic north and compass indication due to disturbances inside the aircraft"], correct: 1, info: "Variation is true north versus magnetic north. Deviation is compass error caused by the aircraft." },
+  { section: "NAV – Navigation", question: "How does the VOR create the different radials?", options: ["By using an automatic direction finder to determine aircraft position", "By transmitting 1 directional signal that is rotated around the station", "By transmitting 2 signals with different phases", "By transmitting 2 signals with different propagation delay"], correct: 2, info: "A VOR sends reference and variable phase signals; the phase difference gives the radial." },
+  { section: "NAV – Navigation", question: "What navigation system can operate without external sources?", options: ["INS", "GNSS", "ILS", "RNAV"], correct: 0, info: "INS is self-contained (inertial) and needs no external signals. GNSS, ILS and RNAV rely on external sources." },
+  { section: "NAV – Navigation", question: "What is meant by instrument flight rules?", options: ["Flying by reference to outside landmarks and without instrumental guidance", "Flying by reference to the magnetic compass only", "Flight procedures in case of loss of instrument navigational capability", "Flying by reference to instruments in the flight deck, and navigation is accomplished by reference to electronic signals"], correct: 3, info: "IFR means flying and navigating by instruments and electronic signals." },
+  { section: "NAV – Navigation", question: "What is the most common geodetic reference system with global coverage?", options: ["SBAS", "WGS 84", "RAIM", "EGNOS"], correct: 1, info: "WGS 84 is the global geodetic reference system used by GNSS." },
+  { section: "NAV – Navigation", question: "What is an advantage of the NDB?", options: ["The frequency is easy to co-locate with a DME", "It provides a designated radial for the aircraft to follow", "The low operating frequency allows reception beyond line of sight", "The precision is good enough to facilitate precision approach"], correct: 2, info: "NDBs use low frequencies whose ground wave follows the earth beyond line of sight." },
+  { section: "NAV – Navigation", question: "What is a disadvantage of the NDB?", options: ["The signal is subject to interference and reflections", "Few aircraft are equipped with the ADF", "There are few available frequencies", "The equipment is very expensive"], correct: 0, info: "NDB signals suffer from interference, thunderstorm static and reflections." },
+  { section: "NAV – Navigation", question: "What information does the pilot get from the glide path?", options: ["Time to touchdown", "Distance to touchdown", "Lateral/Azimuth guidance along the extended runway centreline", "The correct vertical descent profile"], correct: 3, info: "The glide path gives vertical guidance. The localiser gives lateral guidance." },
+  { section: "NAV – Navigation", question: "Of what use can a military TACAN be used by civilian aircraft?", options: ["It can provide magnetic bearing to civilian aircraft", "It is the same as a civilian VOR/DME", "Civilian aircraft can use the DME part", "It can provide altitude to civilian aircraft"], correct: 2, info: "Civil aircraft can only use the DME part of a military TACAN." },
+  { section: "NAV – Navigation", question: "What is considered an integrity risk in relation to navigational performance?", options: ["That a navigational system suddenly becomes unserviceable", "That the aircraft navigates outside the defined route due to incorrect inputs", "That undetected navigational system errors result in hazardous and misleading information to an aircraft", "That detected navigational system errors result in reduced navigational performance"], correct: 2, info: "Integrity risk is when undetected system errors give hazardous misleading information." },
+  { section: "NAV – Navigation", question: "What airborne augmentation technique uses additional satellites to determine GPS integrity before use for navigation?", options: ["RNAV", "RAIM", "GBAS", "IRS"], correct: 1, info: "RAIM uses extra satellites in the receiver to check GPS integrity." },
+  { section: "NAV – Navigation", question: "What is meant by \"course\" in relation to aircraft movement?", options: ["The direction the nose of the aircraft is pointing", "The direction over the ground the aircraft is moving", "The direction to an object relative to the nose of the aircraft", "The direction the nose is pointing corrected for magnetic variation"], correct: 1, info: "Course is the direction over the ground the aircraft moves. Heading is where the nose points." },
+  { section: "NAV – Navigation", question: "What airborne equipment is required to make use of a VDF?", options: ["A VDF receiver", "A VHF radio", "An ADF receiver", "A VOR receiver"], correct: 1, info: "VDF is ground-based direction finding, so the aircraft only needs a VHF radio." },
+  { section: "NAV – Navigation", question: "What principle is used in VOR bearing measurements?", options: ["Time difference of arrival", "Phase comparison", "Propagation delay", "Amplitude modulation"], correct: 1, info: "VOR measures bearing by comparing the phase of two signals." },
+  { section: "NAV – Navigation", question: "What elements are required for an ILS?", options: ["LOC and markers/DME", "LOC, VOR and markers/DME", "LOC, GP and markers or DME", "VOR, GP and markers/DME"], correct: 2, info: "An ILS needs a localiser, glide path and marker beacons or DME." },
+  { section: "NAV – Navigation", question: "What is EGNOS?", options: ["The Russian GNSS system", "The generic term for global satellite navigation systems", "European satellite augmentation system for GPS/Galileo", "The European GNSS system"], correct: 2, info: "EGNOS is the European SBAS that augments GPS (and later Galileo)." },
+  { section: "NAV – Navigation", question: "What is the major difference between RNAV and RNP?", options: ["RNAV can use NDB as a navigation input", "RNAV is only used for approaches", "RNP is only used in oceanic airspace", "RNP requires on-board performance monitoring and alerting"], correct: 3, info: "RNP adds on-board performance monitoring and alerting, which RNAV lacks." },
+  { section: "NAV – Navigation", question: "What is meant by dead reckoning?", options: ["Determining position based on the angle of the sun, moon or stars", "Determining position based on outside visual references", "Determining position based on known speed, course and elapsed time", "Determining position based on electronic signals received from ground stations"], correct: 2, info: "Dead reckoning calculates position from known speed, course and elapsed time." },
+  { section: "NAV – Navigation", question: "On what frequency band is the DME operating?", options: ["VHF", "UHF", "HF", "LF"], correct: 1, info: "DME operates in the UHF band (about 960–1215 MHz)." },
+  { section: "NAV – Navigation", question: "What information does the pilot get from a NDB?", options: ["Position in relation to a selected radial", "Direction only to the station", "Direction and distance to the station", "Distance only to the station"], correct: 1, info: "An NDB gives bearing (direction) to the station only; ADF shows it." },
+  { section: "SMC – System Monitoring & Control", question: "What is one of the purposes of SMC?", options: ["Increasing workload for controller to maintain situational awareness", "Weather observation and reporting", "Flow capacity management and manning controller positions", "Logging malfunctions and coordinating multiple outages"], correct: 2, info: "SMC supports operations by managing capacity and manning of controller positions." },
+  { section: "SMC – System Monitoring & Control", question: "What is RCMS system?", options: ["An integrated computer control system to monitor alarms and systems status", "A test tool for VHF radios", "A centralised noise monitoring system for airports", "A software system to analyse surveillance performance"], correct: 0, info: "RCMS is an integrated control and monitoring system for alarms and equipment status." },
+  { section: "SMC – System Monitoring & Control", question: "What is the analysing tool for monitoring and assessing the surveillance tracker called?", options: ["SASS-C", "ARTAS", "BITE", "RMCDE"], correct: 0, info: "SASS-C analyses and assesses surveillance tracker performance. ARTAS is the tracker itself." },
+  { section: "SMC – System Monitoring & Control", question: "What does the colour green usually indicate on a monitoring display?", options: ["A parameter warning has been detected", "Flow capacity is normal", "An alarm has been detected", "Equipment is fine and functioning normally"], correct: 3, info: "Green means equipment is working normally. Warnings and alarms use other colours." },
+  { section: "SMC – System Monitoring & Control", question: "What is a purpose of SMC function?", options: ["Ensure the controller is working in the correct sector", "Being one place for controllers to report malfunctions", "Increasing controller workload by taking equipment out for maintenance", "Prepare flight progress strips for the controller"], correct: 1, info: "SMC is the single point where controllers report malfunctions." },
+  { section: "SMC – System Monitoring & Control", question: "What internet protocol is used to collect and organise information about devices on an IP network?", options: ["BITE", "SASS-C", "WEBTRACK", "SNMP"], correct: 3, info: "SNMP collects and organises information and alerts from devices on IP networks." },
+  { section: "SMC – System Monitoring & Control", question: "Who has the final responsibility regarding taking operational equipment out for maintenance?", options: ["ATC supervisor", "SMC function", "Team leader SMC", "Local ATSEP"], correct: 0, info: "The ATC supervisor has final responsibility for releasing operational equipment for maintenance." },
+  { section: "SMC – System Monitoring & Control", question: "What is the purpose of BITE?", options: ["A IP protocol to collect information and alarms from a device on the network", "An internal function to test the performance of a system by monitoring different parameters during operation", "A network protocol to test and analyse surveillance sensors", "A web-based noise emission monitoring tool"], correct: 1, info: "BITE (Built-In Test Equipment) is an internal self-test function that monitors a system's parameters." },
+  { section: "SMC – System Monitoring & Control", question: "What is another task of SMC?", options: ["Monitor staffing in the ATCC", "Monitor company cars", "Provide pre-flight information to pilots", "Monitor backup systems"], correct: 3, info: "SMC also monitors backup systems." },
+  { section: "SMC – System Monitoring & Control", question: "Why is coordination important?", options: ["Ensure safety in the ATM system", "Prevent coffee machines from running out of coffee", "Ensure planned maintenance is conducted in office hours", "Ensure all controller positions are manned"], correct: 0, info: "Coordination keeps the ATM system safe: everyone knows what is out of service and why." },
+  { section: "SUR – Surveillance", question: "What is it called when replies from 2 aircraft overlap causing errors in extracting the included data?", options: ["Multipath", "Clutter", "Garbling", "FRUIT"], correct: 2, info: "Garbling is overlapping replies from two aircraft. FRUIT is unsynchronised replies; clutter is unwanted echoes." },
+  { section: "SUR – Surveillance", question: "What is an example of Cooperative, Independent surveillance?", options: ["ADS-C", "SSR radar", "PSR radar", "Voice reports"], correct: 1, info: "SSR is cooperative (needs a transponder) and independent (the radar measures position itself)." },
+  { section: "SUR – Surveillance", question: "What is a limitation to the PSR radar?", options: ["Detection require aircraft avionics", "No identification of received echoes", "Garbling and FRUIT", "There is a limited number of transponder codes available"], correct: 1, info: "PSR gives no identification of echoes. Needing avionics or limited codes relates to SSR." },
+  { section: "SUR – Surveillance", question: "What is a feature of the Monopulse SSR radar?", options: ["Higher pulse repetition frequency due to improved signal processing", "Improved azimuth resolution and fewer pulses needed to determine position", "Selective interrogations to Mode A aircraft", "Improved altitude reporting"], correct: 1, info: "Monopulse SSR improves azimuth accuracy and needs fewer pulses to find position." },
+  { section: "SUR – Surveillance", question: "What surveillance technique is ADS-B?", options: ["Non-cooperative, dependent surveillance", "Non-cooperative, independent surveillance", "Cooperative, dependent surveillance", "Cooperative, independent surveillance"], correct: 2, info: "ADS-B is cooperative (aircraft transmit) and dependent (position comes from the aircraft's own GNSS)." },
+  { section: "SUR – Surveillance", question: "What is provided with Mode S enhanced surveillance?", options: ["Aircraft position derived from GNSS", "Downlinked aircraft parameters", "Altitude reporting in height above ground", "New frequencies to avoid garbling and FRUIT"], correct: 1, info: "Mode S enhanced surveillance downlinks aircraft parameters such as selected altitude and heading." },
+  { section: "SUR – Surveillance", question: "ADS (automatic dependent surveillance) is a surveillance technique for use by ATS in which:", options: ["Aircraft position reports are formatted and typed into the flight data system by the receiving operator", "Aircraft provide ATS via R/T communications position reports", "Aircraft automatically provide, via data link, data from on-board navigation systems", "Aircraft automatically provide, via data link, data from on-board communication systems"], correct: 2, info: "ADS uses data link to automatically send data from on-board navigation systems." },
+  { section: "SUR – Surveillance", question: "What is the purpose of Mode S Short Squitter?", options: ["MSSR selective interrogations", "ACAS/TCAS interrogations", "ADS-B messages", "ADS-C messages"], correct: 1, info: "Mode S short squitter supports ACAS/TCAS acquisition. ADS-B uses the extended squitter." },
+  { section: "SUR – Surveillance", question: "What is radar clutter on an ATM radar?", options: ["Unwanted targets", "False replies from another radar", "2 reply pulses that overlap", "Aircraft"], correct: 0, info: "Clutter is unwanted echoes (ground, weather, birds) shown as unwanted targets." },
+  { section: "SUR – Surveillance", question: "What is transmitted on a Mode C reply from a transponder?", options: ["Aircraft ID", "Pressure altitude", "Altitude corrected for local air pressure", "Aircraft callsign"], correct: 1, info: "Mode C sends pressure altitude (1013 hPa reference) without correction for local pressure." },
+  { section: "SUR – Surveillance", question: "What type of surveillance is regarded Non-cooperative, independent surveillance?", options: ["ADS-B", "PSR radar", "Multilateration", "SSR radar"], correct: 1, info: "PSR is non-cooperative (no transponder) and independent. SSR is cooperative." },
+  { section: "SUR – Surveillance", question: "What is the dominant ADS-B data link technology in Europe?", options: ["UAT and VDLm4", "1090 Short squitter", "VHF, HF and SATCOM", "1090 extended squitter"], correct: 3, info: "1090 MHz extended squitter is the main ADS-B link in Europe." },
+  { section: "SUR – Surveillance", question: "How is an aircraft detected by the PSR?", options: ["By time difference of arrival of an electromagnetic signal generated by the aircraft", "By a transponder reply", "By reflected electromagnetic energy transmitted from the radar", "By electromagnetic energy transmitted from the aircraft"], correct: 2, info: "PSR detects aircraft by echoes of energy the radar itself transmitted." },
+  { section: "SUR – Surveillance", question: "What is meant by PRI?", options: ["Pulse repetition interrogator", "Pulse repetition interval", "Pulse radar interval", "Pulse range interval"], correct: 1, info: "PRI is the Pulse Repetition Interval, the time between successive pulses." },
+  { section: "SUR – Surveillance", question: "What is the purpose of the duplexer?", options: ["To produce a short duration, high power pulse", "To transfer the transmitter energy to signals in space", "To locate a SSR and PSR together on the same rotating gear", "To alternately switch the antenna connection between the receiver and transmitter"], correct: 3, info: "The duplexer switches the antenna between transmitter and receiver, so one antenna does both." },
+  { section: "SUR – Surveillance", question: "What is the operating principle of the Mode A/C transponder?", options: ["To continuously transmit information regarding aircraft position, altitude and identification", "To duplicate the radar interrogation on the same frequency for reduced transmitting power", "To code a reply on the 1090MHz frequency in response to a SSR radar interrogation", "To code a reply on the 1090MHz frequency for Mode A and on 1030MHz frequency for a Mode C reply"], correct: 2, info: "A Mode A/C transponder replies on 1090 MHz to an SSR interrogation sent on 1030 MHz." },
+  { section: "SUR – Surveillance", question: "What is a disadvantage of the classical SSR radar?", options: ["Only 7777 different unique identification codes", "Advanced algorithms to avoid clutter reduce sensitivity", "Garbling can occur if 2 aircraft are close in slant range and on the same bearing", "No altitude is provided"], correct: 2, info: "Classical SSR can garble replies when two aircraft are in the same beam at similar range." },
+  { section: "SUR – Surveillance", question: "What is a feature of Mode S?", options: ["Added protection against clutter", "Selective interrogations to reduce FRUIT", "Altitude reporting in 100ft intervals", "4096 different aircraft codes"], correct: 1, info: "Mode S uses selective interrogation, which reduces FRUIT." },
+  { section: "SUR – Surveillance", question: "What is a feature of ADS-B compared to SSR and MSSR?", options: ["Slow update rate and simple, omnidirectional receivers", "High update rate and simple, omnidirectional receivers", "High update rate, but complicated rotating antennas", "Precision is depending on distance to the receiver"], correct: 1, info: "ADS-B updates quickly and uses simple omnidirectional receivers, with no rotating antenna." },
+  { section: "SUR – Surveillance", question: "Which airborne equipment supports the 1090ES messages?", options: ["A MSSR radar", "The Mode S transponder", "The Mode A/C transponder", "The ACARS unit"], correct: 1, info: "The Mode S transponder supports 1090 ES messages." },
+];
+/* ============================================================ */
+
+const PASS_MARK = 80;
+const TIMER_SECONDS_PER_Q = 90;
+const FINAL_EXAM_SIZE = 50;
+const MIN_PER_SECTION = 3;
+const HISTORY_KEY = "atsep_bank_quiz_history_v1";
+const HISTORY_MAX = 5;
+
+const sections = [...new Set(QUESTIONS.map(q => q.section))];
+const app = document.getElementById("app");
+
+let state = {
+  screen: "home",           // home | quiz | results
+  mode: "module",           // module | final | custom
+  selectedSection: sections[0] || null,
+  selectedCustom: new Set(),
+  instantFeedback: true,
+  timerOn: false,
+  quiz: null,               // { questions: [...], mode, poolLabel }
+  answers: {},               // qIndex -> optionIndex
+  locked: {},                 // qIndex -> true once answered w/ instant feedback
+  submitted: false,
+  timeLeft: 0,
+  timerHandle: null,
+  activeIndex: 0,
+  confirmSwitch: null
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function isCorrect(q, ans){
+  if(q.multi) return Array.isArray(ans) && ans.length === q.correct.length && q.correct.every(c => ans.includes(c));
+  return ans === q.correct;
+}
+
+function correctText(q){
+  return q.multi ? q.correct.map(c=>q.options[c]).join(" + ") : q.options[q.correct];
+}
+function yourText(q, ans){
+  if(ans === undefined) return "No answer";
+  return Array.isArray(ans) ? ans.map(a=>q.options[a]).join(" + ") : q.options[ans];
+}
+
+function buildQuestionInstance(q){
+  const optOrder = shuffle(q.options.map((opt,i)=>({opt,i})));
+  const newCorrect = optOrder.findIndex(o => o.i === q.correct);
+  if(Array.isArray(q.correct)){
+    const nc = optOrder.map((o,idx)=> q.correct.includes(o.i) ? idx : -1).filter(x=>x>=0);
+    return { section: q.section, question: q.question, options: optOrder.map(o=>o.opt), correct: nc, multi: true, info: q.info };
+  }
+  return { section: q.section, question: q.question, options: optOrder.map(o=>o.opt), correct: newCorrect, info: q.info };
+}
+
+function poolForSelection(){
+  if(state.mode === "module"){
+    return QUESTIONS.filter(q => q.section === state.selectedSection);
+  }
+  if(state.mode === "custom"){
+    if(state.selectedCustom.size === 0) return [];
+    return QUESTIONS.filter(q => state.selectedCustom.has(q.section));
+  }
+  return QUESTIONS; // final
+}
+
+function buildFinalExam(){
+  const bySection = {};
+  sections.forEach(s => bySection[s] = shuffle(QUESTIONS.filter(q=>q.section===s)));
+  let picked = [];
+  sections.forEach(s => { picked = picked.concat(bySection[s].slice(0, MIN_PER_SECTION)); });
+  const used = new Set(picked);
+  const remaining = shuffle(QUESTIONS.filter(q => !used.has(q)));
+  let i = 0;
+  while(picked.length < FINAL_EXAM_SIZE && i < remaining.length){
+    picked.push(remaining[i]); i++;
+  }
+  return shuffle(picked).slice(0, Math.min(FINAL_EXAM_SIZE, picked.length));
+}
+
+function startQuiz(){
+  let pool;
+  let label;
+  if(state.mode === "module"){
+    pool = poolForSelection();
+    label = state.selectedSection;
+  } else if(state.mode === "custom"){
+    pool = poolForSelection();
+    label = "Custom (" + state.selectedCustom.size + " section" + (state.selectedCustom.size===1?"":"s") + ")";
+  } else {
+    pool = buildFinalExam();
+    label = "Final Exam";
+  }
+  if(!pool || pool.length === 0) return;
+  const instances = shuffle(pool).map(buildQuestionInstance);
+  state.quiz = { questions: instances, mode: state.mode, poolLabel: label };
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+  state.activeIndex = 0;
+  state.screen = "quiz";
+  if(state.timerOn){
+    state.timeLeft = instances.length * TIMER_SECONDS_PER_Q;
+    startTimer();
+  }
+  render();
+  setTimeout(()=> setupObserver(), 50);
+}
+
+function startTimer(){
+  clearInterval(state.timerHandle);
+  state.timerHandle = setInterval(()=>{
+    state.timeLeft--;
+    updateTimerDisplay();
+    if(state.timeLeft <= 0){
+      clearInterval(state.timerHandle);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const el = document.getElementById("timerDisplay");
+  if(!el) return;
+  const m = Math.floor(state.timeLeft/60);
+  const s = state.timeLeft%60;
+  el.textContent = m + ":" + String(s).padStart(2,"0");
+  el.classList.toggle("low", state.timeLeft <= 30);
+}
+
+function selectAnswer(qIndex, optIndex){
+  if(state.submitted) return;
+  if(state.instantFeedback && state.locked[qIndex] !== undefined) return;
+  const mq = state.quiz.questions[qIndex];
+  if(mq && mq.multi){
+    const cur = Array.isArray(state.answers[qIndex]) ? state.answers[qIndex].slice() : [];
+    const k = cur.indexOf(optIndex);
+    if(k >= 0) cur.splice(k,1); else cur.push(optIndex);
+    if(cur.length) state.answers[qIndex] = cur; else delete state.answers[qIndex];
+    render();
+    setTimeout(()=> setupObserver(), 30);
+    return;
+  }
+  state.answers[qIndex] = optIndex;
+  if(state.instantFeedback){
+    state.locked[qIndex] = true;
+  }
+  render();
+  setTimeout(()=> setupObserver(), 30);
+}
+
+function checkMulti(qIndex){
+  if(state.answers[qIndex] && state.answers[qIndex].length){
+    state.locked[qIndex] = true;
+    render();
+    setTimeout(()=> setupObserver(), 30);
+  }
+}
+
+function unansweredCount(){
+  return state.quiz.questions.length - Object.keys(state.answers).length;
+}
+
+function submitQuiz(force){
+  if(!force && unansweredCount() > 0){
+    state.confirmSwitch = "submit-blank";
+    render();
+    return;
+  }
+  clearInterval(state.timerHandle);
+  state.submitted = true;
+  state.screen = "results";
+  saveAttempt();
+  render();
+  window.scrollTo(0,0);
+}
+
+function scoreQuiz(){
+  const qs = state.quiz.questions;
+  let correct = 0;
+  const bySection = {};
+  qs.forEach((q,i)=>{
+    if(!bySection[q.section]) bySection[q.section] = {correct:0, total:0};
+    bySection[q.section].total++;
+    if(isCorrect(q, state.answers[i])){ correct++; bySection[q.section].correct++; }
+  });
+  const pct = Math.round((correct / qs.length) * 100);
+  return { correct, total: qs.length, pct, bySection };
+}
+
+function loadHistory(){
+  try{
+    const raw = localStorage.getItem(HISTORY_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+
+function saveAttempt(){
+  const { pct } = scoreQuiz();
+  const entry = { date: new Date().toISOString(), mode: state.quiz.mode, label: state.quiz.poolLabel, pct };
+  try{
+    let hist = loadHistory();
+    hist.unshift(entry);
+    hist = hist.slice(0, HISTORY_MAX);
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(hist));
+  }catch(e){ /* storage unavailable — continue without saving */ }
+}
+
+function resetHistory(){
+  try{ localStorage.removeItem(HISTORY_KEY); }catch(e){}
+  render();
+}
+
+function retryQuiz(){
+  const pool = state.quiz.questions.map(q => ({ section: q.section, question: q.question, options: q.options, correct: q.correct }));
+  // reshuffle option order fresh
+  const base = pool.map(q => {
+    const original = QUESTIONS.find(o => o.question === q.question && o.section === q.section) || q;
+    return original;
+  });
+  const instances = shuffle(base).map(buildQuestionInstance);
+  state.quiz.questions = instances;
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+  state.activeIndex = 0;
+  state.screen = "quiz";
+  if(state.timerOn){ state.timeLeft = instances.length * TIMER_SECONDS_PER_Q; startTimer(); }
+  render();
+  setTimeout(()=> setupObserver(), 50);
+}
+
+function retakeIncorrect(){
+  const qs = state.quiz.questions;
+  const wrongOriginals = [];
+  qs.forEach((q,i)=>{
+    if(!isCorrect(q, state.answers[i])){
+      const original = QUESTIONS.find(o => o.question === q.question && o.section === q.section);
+      if(original) wrongOriginals.push(original);
+    }
+  });
+  if(wrongOriginals.length === 0) return;
+  const instances = shuffle(wrongOriginals).map(buildQuestionInstance);
+  state.quiz = { questions: instances, mode: state.quiz.mode, poolLabel: state.quiz.poolLabel + " · incorrect" };
+  state.answers = {};
+  state.locked = {};
+  state.submitted = false;
+  state.activeIndex = 0;
+  state.screen = "quiz";
+  if(state.timerOn){ state.timeLeft = instances.length * TIMER_SECONDS_PER_Q; startTimer(); }
+  render();
+  setTimeout(()=> setupObserver(), 50);
+}
+
+function goHome(force){
+  if(state.screen === "quiz" && !force){
+    state.confirmSwitch = "leave-quiz";
+    render();
+    return;
+  }
+  clearInterval(state.timerHandle);
+  state.screen = "home";
+  state.quiz = null;
+  render();
+}
+
+let observer = null;
+function setupObserver(){
+  if(observer) observer.disconnect();
+  const cards = document.querySelectorAll(".q-card");
+  if(!cards.length) return;
+  observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const idx = parseInt(e.target.dataset.qindex,10);
+        state.activeIndex = idx;
+      }
+    });
+  }, { threshold: 0.6 });
+  cards.forEach(c => observer.observe(c));
+}
+
+document.addEventListener("keydown", (e)=>{
+  if(state.screen !== "quiz" || state.submitted) return;
+  const key = e.key.toLowerCase();
+  if(["a","b","c","d"].includes(key)){
+    const letterIndex = {a:0,b:1,c:2,d:3}[key];
+    const q = state.quiz.questions[state.activeIndex];
+    if(q && letterIndex < q.options.length){
+      selectAnswer(state.activeIndex, letterIndex);
+    }
+  } else if(e.key === "Enter"){
+    submitQuiz(false);
+  }
+});
+
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + " " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+}
+
+function render(){
+  if(state.screen === "home") return renderHome();
+  if(state.screen === "quiz") return renderQuiz();
+  if(state.screen === "results") return renderResults();
+}
+
+function renderHome(){
+  const hist = loadHistory();
+  const best = hist.length ? Math.max(...hist.map(h=>h.pct)) : null;
+
+  let poolCount = poolForSelection().length;
+  let startEnabled = poolCount > 0;
+  if(state.mode === "final") { poolCount = QUESTIONS.length; startEnabled = QUESTIONS.length > 0; }
+
+  const modeTabs = `
+    <div class="mode-tabs">
+      <button data-mode="module" class="${state.mode==='module'?'active':''}">Module</button>
+      <button data-mode="final" class="${state.mode==='final'?'active':''}">Final Exam</button>
+      <button data-mode="custom" class="${state.mode==='custom'?'active':''}">Custom</button>
+    </div>`;
+
+  let modeBody = "";
+  if(state.mode === "module"){
+    modeBody = `<h2 class="section-title">Pick a section</h2><div class="section-list">` +
+      sections.map(s => {
+        const count = QUESTIONS.filter(q=>q.section===s).length;
+        return `<div class="section-row ${s===state.selectedSection?'selected':''}" data-section="${s}">
+          <div class="row-flex"><span class="radio-dot"></span><span class="name">${s}</span></div>
+          <span class="count">${count} Q</span>
+        </div>`;
+      }).join("") + `</div>`;
+  } else if(state.mode === "custom"){
+    modeBody = `<h2 class="section-title">Select sections to mix</h2><div class="section-list">` +
+      sections.map(s => {
+        const count = QUESTIONS.filter(q=>q.section===s).length;
+        const sel = state.selectedCustom.has(s);
+        return `<div class="section-row ${sel?'selected':''}" data-customsection="${s}">
+          <div class="row-flex"><span class="check-box"></span><span class="name">${s}</span></div>
+          <span class="count">${count} Q</span>
+        </div>`;
+      }).join("") + `</div>`;
+  } else {
+    modeBody = `<p class="pool-line">${FINAL_EXAM_SIZE} questions drawn from all sections. Every section is guaranteed at least ${MIN_PER_SECTION}.</p>`;
+  }
+
+  app.innerHTML = `
+    <header class="top" id="titleHome">
+      <h1>ATSEP Question Bank Quiz</h1>
+      <span class="tag">${QUESTIONS.length} questions loaded</span>
+    </header>
+
+    <div class="panel">
+      ${modeTabs}
+      ${modeBody}
+      <p class="pool-line">Questions in pool: ${poolCount}</p>
+
+      <div class="toggle-row">
+        <span>Instant feedback</span>
+        <div class="switch ${state.instantFeedback?'on':''}" id="toggleFeedback"></div>
+      </div>
+      <div class="toggle-row">
+        <span>Timer (1.5 min / question)</span>
+        <div class="switch ${state.timerOn?'on':''}" id="toggleTimer"></div>
+      </div>
+
+      <button class="primary" id="startBtn" ${startEnabled?'':'disabled'} style="margin-top:14px">Start Quiz</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">Previous Attempts</h2>
+      ${hist.length ? `<p class="best-line">All-time best: <strong>${best}%</strong></p>` : ''}
+      ${hist.length === 0 ? '<p class="empty-note">No attempts yet.</p>' :
+        hist.map((h,i)=>{
+          const prev = hist[i+1];
+          let trendCls = "flat", trendChar = "→";
+          if(prev){
+            if(h.pct > prev.pct){ trendCls="up"; trendChar="↑"; }
+            else if(h.pct < prev.pct){ trendCls="down"; trendChar="↓"; }
+          }
+          return `<div class="history-item">
+            <span class="label">${fmtDate(h.date)} · ${h.label}</span>
+            <span><span class="score">${h.pct}%</span><span class="trend ${trendCls}">${trendChar}</span></span>
+          </div>`;
+        }).join("")
+      }
+      ${hist.length ? `<button class="ghost" id="resetHistBtn">Reset History</button>` : ''}
+    </div>
+  `;
+
+  document.getElementById("titleHome").onclick = ()=>{};
+  document.querySelectorAll("[data-mode]").forEach(b=>{
+    b.onclick = ()=>{ state.mode = b.dataset.mode; render(); };
+  });
+  document.querySelectorAll("[data-section]").forEach(b=>{
+    b.onclick = ()=>{ state.selectedSection = b.dataset.section; render(); };
+  });
+  document.querySelectorAll("[data-customsection]").forEach(b=>{
+    b.onclick = ()=>{
+      const s = b.dataset.customsection;
+      if(state.selectedCustom.has(s)) state.selectedCustom.delete(s);
+      else state.selectedCustom.add(s);
+      render();
+    };
+  });
+  const fb = document.getElementById("toggleFeedback");
+  if(fb) fb.onclick = ()=>{ state.instantFeedback = !state.instantFeedback; render(); };
+  const tm = document.getElementById("toggleTimer");
+  if(tm) tm.onclick = ()=>{ state.timerOn = !state.timerOn; render(); };
+  const startBtn = document.getElementById("startBtn");
+  if(startBtn) startBtn.onclick = startQuiz;
+  const resetBtn = document.getElementById("resetHistBtn");
+  if(resetBtn) resetBtn.onclick = resetHistory;
+}
+
+function renderQuiz(){
+  const qs = state.quiz.questions;
+  const answeredCount = Object.keys(state.answers).length;
+  const pct = Math.round((answeredCount / qs.length) * 100);
+
+  const cardsHtml = qs.map((q,i)=>{
+    const letters = ["A","B","C","D"];
+    const userAns = state.answers[i];
+    const locked = state.instantFeedback && state.locked[i] !== undefined;
+    const optsHtml = q.options.map((opt,oi)=>{
+      let cls = "opt";
+      const isRight = q.multi ? q.correct.includes(oi) : oi === q.correct;
+      const isPicked = q.multi ? (Array.isArray(userAns) && userAns.includes(oi)) : userAns === oi;
+      if(locked){
+        if(isRight) cls += " correct";
+        else if(isPicked) cls += " incorrect";
+      } else if(isPicked){
+        cls += " selected";
+      }
+      return `<div class="${cls}" data-qi="${i}" data-oi="${oi}">
+        <span class="letter">${letters[oi]}</span><span>${opt}</span>
+      </div>`;
+    }).join("");
+    const wrong = locked && !isCorrect(q, userAns);
+    const infoHtml = wrong ? `<button class="ghost infobtn" data-info="${i}">ℹ ${q.infoOpen ? 'Hide info' : 'Why?'}</button>` +
+      (q.infoOpen ? `<div class="infobox"><strong>Correct answer: ${correctText(q)}</strong>${q.info || ''}</div>` : '') : '';
+    return `<div class="q-card" data-qindex="${i}">
+      <div class="q-num">Question ${i+1} of ${qs.length} · ${q.section}</div>
+      <div class="q-text">${q.question}</div>
+      ${q.multi ? `<div class="q-num" style="margin:-6px 0 10px">Select all that apply (${q.correct.length} correct)</div>` : ''}
+      ${optsHtml}
+      ${(q.multi && state.instantFeedback && !locked && Array.isArray(userAns) && userAns.length) ? `<button class="ghost checkbtn" data-check="${i}" style="margin-top:2px">Check answer</button>` : ''}
+      ${infoHtml}
+    </div>`;
+  }).join("");
+
+  app.innerHTML = `
+    <header class="top" id="titleQuiz" style="cursor:pointer">
+      <h1>ATSEP Question Bank Quiz</h1>
+      <span class="tag">${state.quiz.poolLabel}</span>
+    </header>
+    <div class="progress-bar"><div style="width:${pct}%"></div></div>
+    <div class="quiz-meta">
+      <span>${answeredCount} / ${qs.length} answered</span>
+      ${state.timerOn ? `<span class="timer" id="timerDisplay">--:--</span>` : ''}
+    </div>
+    ${cardsHtml}
+    <div class="submit-bar">
+      <button class="primary" id="submitBtn">Submit</button>
+      <p class="hint">Press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to answer · <kbd>Enter</kbd> to submit</p>
+    </div>
+    ${state.confirmSwitch ? renderConfirmModal() : ''}
+  `;
+
+  document.getElementById("titleQuiz").onclick = ()=> goHome(false);
+  document.querySelectorAll(".opt").forEach(el=>{
+    el.onclick = ()=> selectAnswer(parseInt(el.dataset.qi,10), parseInt(el.dataset.oi,10));
+  });
+  document.querySelectorAll("[data-info]").forEach(el=>{
+    el.onclick = ()=>{
+      const q = state.quiz.questions[parseInt(el.dataset.info,10)];
+      q.infoOpen = !q.infoOpen;
+      render();
+      setTimeout(()=> setupObserver(), 30);
+    };
+  });
+  document.querySelectorAll("[data-check]").forEach(el=>{
+    el.onclick = ()=> checkMulti(parseInt(el.dataset.check,10));
+  });
+  document.getElementById("submitBtn").onclick = ()=> submitQuiz(false);
+  if(state.timerOn) updateTimerDisplay();
+  bindModal();
+}
+
+function renderConfirmModal(){
+  if(state.confirmSwitch === "submit-blank"){
+    return `<div class="modal-backdrop"><div class="modal">
+      <p>You've left ${unansweredCount()} question${unansweredCount()===1?'':'s'} blank. Blank answers count as incorrect. Submit anyway?</p>
+      <div class="actions">
+        <button class="ghost" id="modalCancel" style="margin-top:0">Cancel</button>
+        <button class="primary" id="modalConfirm">Submit anyway</button>
+      </div>
+    </div></div>`;
+  }
+  if(state.confirmSwitch === "leave-quiz"){
+    return `<div class="modal-backdrop"><div class="modal">
+      <p>A quiz is in progress. Leaving now will discard your current answers. Continue?</p>
+      <div class="actions">
+        <button class="ghost" id="modalCancel" style="margin-top:0">Stay</button>
+        <button class="primary" id="modalConfirm">Leave quiz</button>
+      </div>
+    </div></div>`;
+  }
+  return "";
+}
+
+function bindModal(){
+  const cancel = document.getElementById("modalCancel");
+  const confirm = document.getElementById("modalConfirm");
+  if(cancel) cancel.onclick = ()=>{ state.confirmSwitch = null; render(); };
+  if(confirm) confirm.onclick = ()=>{
+    const type = state.confirmSwitch;
+    state.confirmSwitch = null;
+    if(type === "submit-blank") submitQuiz(true);
+    if(type === "leave-quiz") goHome(true);
+  };
+}
+
+function renderResults(){
+  const { correct, total, pct, bySection } = scoreQuiz();
+  const passed = pct >= PASS_MARK;
+  const hasIncorrect = correct < total;
+
+  app.innerHTML = `
+    <header class="top" id="titleResults" style="cursor:pointer">
+      <h1>ATSEP Question Bank Quiz</h1>
+      <span class="tag">${state.quiz.poolLabel}</span>
+    </header>
+    <div class="panel">
+      <div class="score-hero">
+        <div class="big ${passed?'pass':'fail'}">${pct}%</div>
+        <div class="verdict">${correct} / ${total} correct · ${passed ? 'Pass' : 'Below pass mark'} (${PASS_MARK}% required)</div>
+      </div>
+      <h2 class="section-title">Section breakdown</h2>
+      ${Object.keys(bySection).map(s=>{
+        const b = bySection[s];
+        const spct = Math.round((b.correct/b.total)*100);
+        return `<div class="breakdown-row"><span>${s}</span><span class="bfrac">${b.correct}/${b.total} · ${spct}%</span></div>`;
+      }).join("")}
+      <div class="results-actions" style="margin-top:14px">
+        <button class="ghost" id="retryBtn" style="margin-top:0">Retry</button>
+        <button class="ghost" id="retakeBtn" style="margin-top:0" ${hasIncorrect?'':'disabled'}>Retake Incorrect</button>
+      </div>
+      <button class="primary" id="homeBtn" style="margin-top:10px">Back to Home</button>
+    </div>
+    ${hasIncorrect ? `<div class="panel"><h2 class="section-title">Review incorrect answers</h2>` +
+      state.quiz.questions.map((q,i)=> isCorrect(q, state.answers[i]) ? '' :
+        `<details class="rev"><summary>${q.question}</summary>
+          <div class="infobox"><strong>Your answer: ${yourText(q, state.answers[i])}</strong><strong>Correct answer: ${correctText(q)}</strong>${q.info || ''}</div>
+        </details>`).join("") + `</div>` : ''}
+  `;
+  document.getElementById("titleResults").onclick = ()=> goHome(true);
+  document.getElementById("retryBtn").onclick = retryQuiz;
+  document.getElementById("retakeBtn").onclick = retakeIncorrect;
+  document.getElementById("homeBtn").onclick = ()=> goHome(true);
+}
+
+render();
+})();
+</script>
+</body>
+</html>
